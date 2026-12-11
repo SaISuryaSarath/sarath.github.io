@@ -3,36 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sai Surya Sarath Ajjarapu — Data Engineer & Analyst</title>
+<title>Sai Surya Sarath Ajjarapu | Data Science & Software Portfolio</title>
 <style>
 /* ═══════════════════════════════════
    DESIGN TOKENS
 ═══════════════════════════════════ */
 :root {
   /* Palette — slate-ivory with cobalt blue signature */
-  --ivory:    #faf9f6;
-  --ivory2:   #f2f0eb;
-  --ivory3:   #e8e5de;
-  --white:    #ffffff;
-  --cobalt:   #1d4ed8;
-  --cobalt2:  #1e3a8a;
-  --cobalt-lt:#dbeafe;
-  --cobalt-xs:#eff6ff;
-  --ink:      #0f172a;
-  --ink2:     #334155;
-  --ink3:     #64748b;
-  --rule:     #cbd5e1;
-  --gold:     #d97706;
-  --gold-lt:  #fef3c7;
-  --green:    #15803d;
-  --green-lt: #dcfce7;
-  --shadow-sm: 0 1px 4px rgba(15,23,42,0.07);
-  --shadow:    0 4px 16px rgba(15,23,42,0.10);
-  --shadow-lg: 0 12px 40px rgba(15,23,42,0.14);
+  --ivory:    #f4f2ec;
+  --ivory2:   #eae8df;
+  --ivory3:   #d9d7cc;
+  --white:    #fffefa;
+  --cobalt:   #176b63;
+  --cobalt2:  #104c48;
+  --cobalt-lt:#cde5df;
+  --cobalt-xs:#eaf4f0;
+  --ink:      #172b2a;
+  --ink2:     #405451;
+  --ink3:     #71817d;
+  --rule:     #d2d9d2;
+  --gold:     #b7793e;
+  --gold-lt:  #f5eadb;
+  --green:    #28745b;
+  --green-lt: #e0f0e8;
+  --shadow-sm: 0 3px 12px rgba(23,43,42,.06);
+  --shadow:    0 12px 32px rgba(23,43,42,.10);
+  --shadow-lg: 0 24px 60px rgba(23,43,42,.16);
   --font-disp: 'Times New Roman', Times, Georgia, serif;
   --font-body: 'Times New Roman', Times, Georgia, serif;
-  --radius:   6px;
-  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+  --radius:   12px;
+  --transition: 0.38s cubic-bezier(.2,.75,.25,1);
 }
 
 /* ═══════════════════════════════════
@@ -649,6 +649,47 @@ footer a:hover{color:#fff;}
 @media(prefers-reduced-motion:reduce){
   .reveal,.reveal-left,.reveal-right,*{transition:none!important;animation:none!important;}
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   PREMIUM FINISH — editorial Times typography, teal & parchment
+═══════════════════════════════════════════════════════════════ */
+body{
+  background-image:radial-gradient(ellipse at 8% 5%,rgba(23,107,99,.055),transparent 34%),
+                   radial-gradient(ellipse at 92% 42%,rgba(183,121,62,.055),transparent 30%);
+  background-attachment:fixed;
+}
+nav{background:rgba(250,249,246,.88);backdrop-filter:blur(18px) saturate(145%);}
+#progress-bar{height:4px;box-shadow:0 0 12px rgba(23,107,99,.35);}
+.hero-grid{opacity:.22;background-size:56px 56px;}
+.hero-blob{background:radial-gradient(circle,rgba(23,107,99,.13),rgba(183,121,62,.055) 42%,transparent 72%);}
+.hero-name-accent{background:linear-gradient(110deg,var(--cobalt),#329183 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero-card,.about-profile-card,.skill-group,.proj-card,.ach-card,.ccard,.tl-card{
+  border-radius:var(--radius);box-shadow:var(--shadow-sm);transition:transform .42s cubic-bezier(.2,.75,.25,1),box-shadow .42s,border-color .42s;
+}
+.hero-card{animation:cardFloat 7s ease-in-out 1s infinite;}
+@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.btn-solid,.btn-ghost,.btn-white,.nav-sw-btn,.mobile-pg-btn{transition:transform .28s,box-shadow .28s,background .28s,color .28s;}
+.btn-solid:hover,.btn-white:hover{transform:translateY(-3px);box-shadow:0 12px 25px rgba(23,107,99,.22);}
+.btn-ghost:hover{transform:translateY(-3px);}
+.skill-group:hover,.proj-card:hover,.ach-card:hover,.ccard:hover,.tl-card:hover{transform:translateY(-7px);box-shadow:var(--shadow-lg);}
+.proj-card{overflow:hidden;position:relative;}
+.proj-card::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(var(--cobalt),var(--gold));transform:scaleY(0);transform-origin:bottom;transition:transform .45s;}
+.proj-card:hover::before{transform:scaleY(1);}
+.chip,.tech-pill,.about-tag{transition:transform .25s,background .25s,color .25s,box-shadow .25s;}
+.chip:hover,.tech-pill:hover,.about-tag:hover{transform:translateY(-2px);box-shadow:0 5px 12px rgba(23,107,99,.12);}
+.section-eyebrow{letter-spacing:.2em;}
+.section-heading{text-wrap:balance;}
+.bridge{background:linear-gradient(125deg,#123f3b,#176b63 58%,#8b633f);}
+.p2-banner{background:linear-gradient(120deg,#123f3b,#176b63 68%,#b7793e);}
+footer{background:#142d2b;}
+.status-dot{box-shadow:0 0 0 0 rgba(40,116,91,.35);animation:statusPulse 2.4s infinite;}
+@keyframes statusPulse{0%{box-shadow:0 0 0 0 rgba(40,116,91,.35)}70%{box-shadow:0 0 0 9px rgba(40,116,91,0)}100%{box-shadow:0 0 0 0 rgba(40,116,91,0)}}
+.reveal,.reveal-left,.reveal-right{transition-duration:.8s;transition-timing-function:cubic-bezier(.2,.75,.25,1);}
+::selection{background:var(--cobalt-lt);color:var(--ink);}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:4px;}
+@media(max-width:760px){nav{padding:0 1.15rem}.container{padding:0 1.25rem}.hero-inner{gap:2rem}.hero-card{animation:none}section{padding:4.2rem 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -715,13 +756,13 @@ footer a:hover{color:#fff;}
         <div class="hero-text">
           <div class="hero-status"><span class="status-dot"></span> Available for Opportunities — Fresher</div>
           <h1 class="hero-name">Sai Surya<br><span class="hero-name-accent">Sarath Ajjarapu</span></h1>
-          <p class="hero-title">Data Engineer &amp; Data Analyst</p>
+          <p class="hero-title">Data Science &amp; Software Development</p>
           <div class="hero-divider">
             <div class="hero-divider-line"></div>
             <span class="hero-divider-text">B.Tech CSE · Data Science · Hyderabad</span>
           </div>
           <p class="hero-bio">
-            Motivated B.Tech Computer Science graduate specialising in Data Science and Engineering, with hands-on experience in Python, SQL, machine learning, and deep learning. Built real-world projects achieving 92% CNN accuracy and 40% preprocessing speed gains.
+            Motivated B.Tech Computer Science graduate specialising in Data Science, with a good understanding of Python, SQL, data analysis, and machine learning. Hands-on academic project experience in data preprocessing, model development, and deep learning using CNNs, supported by completed industrial training.
           </p>
           <div class="hero-ctas">
             <button class="btn-solid" onclick="switchPage('p2')">View Projects &amp; Education →</button>
@@ -751,10 +792,10 @@ footer a:hover{color:#fff;}
         <div class="hero-card reveal-right">
           <div class="hero-card-avatar">SSS</div>
           <div class="hero-card-name">Sai Surya Sarath Ajjarapu</div>
-          <div class="hero-card-role">Data Engineer &amp; Analyst</div>
+          <div class="hero-card-role">Data Science &amp; Software Development</div>
           <div class="hero-card-stats">
             <div class="hcs"><span class="hcs-label">Status</span><span class="hcs-val">Open to Work</span></div>
-            <div class="hcs"><span class="hcs-label">CGPA</span><span class="hcs-val">7.28 / 10</span></div>
+            <div class="hcs"><span class="hcs-label">Focus</span><span class="hcs-val">Data Science</span></div>
             <div class="hcs"><span class="hcs-label">Projects</span><span class="hcs-val">2 Completed</span></div>
             <div class="hcs"><span class="hcs-label">Location</span><span class="hcs-val">Hyderabad</span></div>
           </div>
@@ -772,13 +813,13 @@ footer a:hover{color:#fff;}
           <div class="about-profile-card">
             <div class="profile-initial">SSS</div>
             <div class="profile-name">Sai Surya Sarath Ajjarapu</div>
-            <div class="profile-role">Data Engineer &amp; Analyst</div>
+            <div class="profile-role">Data Science &amp; Software Development</div>
             <div class="open-badge">✓ Open to Work</div>
             <ul class="profile-details">
               <li><span class="pd-label">📍</span><span>Mythripuram Colony, Karmanghat, Hyderabad</span></li>
               <li><span class="pd-label">📧</span><span>saisuryasarath2@gmail.com</span></li>
               <li><span class="pd-label">📞</span><span>+91 91825 33316</span></li>
-              <li><span class="pd-label">🎓</span><span>B.Tech CSE (Data Science) — CGPA 7.28</span></li>
+              <li><span class="pd-label">🎓</span><span>B.Tech CSE (Data Science)</span></li>
               <li><span class="pd-label">🔗</span><span><a href="https://github.com/SaISuryaSarath" target="_blank">GitHub ↗</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/ajjarapu-sai-surya-sarath-41143827a" target="_blank">LinkedIn ↗</a></span></li>
               <li><span class="pd-label">🗣</span><span>English, Telugu, Hindi, Kannada</span></li>
               <li><span class="pd-label">🎯</span><span>Cricket, Music</span></li>
@@ -790,8 +831,8 @@ footer a:hover{color:#fff;}
           <div class="section-eyebrow">About Me</div>
           <h2 class="section-heading">Who I Am</h2>
           <div class="rule-accent"></div>
-          <p>I am a motivated B.Tech Computer Science graduate specialising in Data Science and Engineering from CMR Technical Campus, Hyderabad (2023–2026). My academic path has been driven by a passion for turning raw data into actionable intelligence.</p>
-          <p>I have hands-on experience in Python, SQL, data handling, and machine learning. My projects include a multilingual NLP language identification system processing 10,000+ samples and a CNN-based plant disease classifier achieving 92% accuracy — both built with a focus on real-world performance.</p>
+          <p>I am a motivated B.Tech Computer Science graduate specialising in Data Science from CMR Technical Campus. My academic journey has helped me build a foundation in programming, data analysis, and machine learning.</p>
+          <p>I have hands-on experience in Python, SQL, data handling, and machine learning. My academic projects include a multilingual language identification system processing 10,000+ text samples and a CNN-based plant leaf disease classifier that achieved 89% validation accuracy.</p>
           <p>I am a quick learner with strong analytical thinking and a drive to contribute meaningfully to data-driven teams. I am eager to apply my skills in a professional environment and grow within an organisation that values innovation and impact.</p>
           <div class="about-tags">
             <span class="about-tag">Data Science</span>
@@ -804,8 +845,8 @@ footer a:hover{color:#fff;}
           <div class="highlights-grid reveal">
             <div class="hl-box"><div class="hl-label">Leadership</div><div class="hl-value">Chief Advisor — Luminos Club</div></div>
             <div class="hl-box"><div class="hl-label">Leadership</div><div class="hl-value">General Secretary — SAC</div></div>
-            <div class="hl-box"><div class="hl-label">CGPA</div><div class="hl-value">7.28 / 10 (B.Tech)</div></div>
-            <div class="hl-box"><div class="hl-label">Certifications</div><div class="hl-value">Python · CSS · DSA · Generative AI</div></div>
+            <div class="hl-box"><div class="hl-label">Industrial Training</div><div class="hl-value">Completed practical training</div></div>
+            <div class="hl-box"><div class="hl-label">Core Focus</div><div class="hl-value">Python · SQL · Data Science</div></div>
           </div>
         </div>
 
@@ -824,15 +865,15 @@ footer a:hover{color:#fff;}
         <div class="skill-group reveal d1">
           <div class="skill-group-title"><span class="sg-icon">⚙</span> Programming &amp; Database</div>
           <div class="skill-row">
-            <div class="skill-row-top"><span class="skill-row-name">Python</span><span class="skill-row-pct">85%</span></div>
+            <div class="skill-row-top"><span class="skill-row-name">Python</span><span class="skill-row-pct">Core</span></div>
             <div class="bar-track"><div class="bar-fill" data-w="85"></div></div>
           </div>
           <div class="skill-row">
-            <div class="skill-row-top"><span class="skill-row-name">SQL</span><span class="skill-row-pct">80%</span></div>
+            <div class="skill-row-top"><span class="skill-row-name">SQL</span><span class="skill-row-pct">Core</span></div>
             <div class="bar-track"><div class="bar-fill" data-w="80"></div></div>
           </div>
           <div class="skill-row">
-            <div class="skill-row-top"><span class="skill-row-name">MySQL</span><span class="skill-row-pct">75%</span></div>
+            <div class="skill-row-top"><span class="skill-row-name">MySQL</span><span class="skill-row-pct">Core</span></div>
             <div class="bar-track"><div class="bar-fill" data-w="75"></div></div>
           </div>
         </div>
@@ -840,15 +881,15 @@ footer a:hover{color:#fff;}
         <div class="skill-group reveal d2">
           <div class="skill-group-title"><span class="sg-icon">🧠</span> Machine Learning &amp; AI</div>
           <div class="skill-row">
-            <div class="skill-row-top"><span class="skill-row-name">Scikit-Learn / SVM / KNN / Random Forest</span><span class="skill-row-pct">78%</span></div>
+            <div class="skill-row-top"><span class="skill-row-name">Scikit-Learn / SVM / KNN / Random Forest</span><span class="skill-row-pct">Core</span></div>
             <div class="bar-track"><div class="bar-fill" data-w="78"></div></div>
           </div>
           <div class="skill-row">
-            <div class="skill-row-top"><span class="skill-row-name">Deep Learning / CNN</span><span class="skill-row-pct">72%</span></div>
+            <div class="skill-row-top"><span class="skill-row-name">Deep Learning / CNN</span><span class="skill-row-pct">Core</span></div>
             <div class="bar-track"><div class="bar-fill" data-w="72"></div></div>
           </div>
           <div class="skill-row">
-            <div class="skill-row-top"><span class="skill-row-name">NLP</span><span class="skill-row-pct">70%</span></div>
+            <div class="skill-row-top"><span class="skill-row-name">NLP</span><span class="skill-row-pct">Core</span></div>
             <div class="bar-track"><div class="bar-fill" data-w="70"></div></div>
           </div>
         </div>
@@ -868,7 +909,7 @@ footer a:hover{color:#fff;}
         </div>
 
         <div class="skill-group reveal d2">
-          <div class="skill-group-title"><span class="sg-icon">🛠</span> Tools &amp; Certifications</div>
+          <div class="skill-group-title"><span class="sg-icon">🛠</span> Tools &amp; Development</div>
           <div style="margin-bottom:1rem;">
             <div style="font-size:0.78rem;color:var(--ink3);margin-bottom:0.5rem;font-style:italic;">Tools</div>
             <div class="chip-set">
@@ -880,15 +921,7 @@ footer a:hover{color:#fff;}
               <span class="chip">Google Colab</span>
             </div>
           </div>
-          <div style="border-top:1px solid var(--rule);padding-top:0.85rem;">
-            <div style="font-size:0.78rem;color:var(--ink3);margin-bottom:0.5rem;font-style:italic;">Certifications</div>
-            <div class="chip-set">
-              <span class="chip">Python</span>
-              <span class="chip">CSS</span>
-              <span class="chip">DSA</span>
-              <span class="chip">Generative AI</span>
-            </div>
-          </div>
+
         </div>
 
       </div>
@@ -913,7 +946,7 @@ footer a:hover{color:#fff;}
   <footer>
     <div class="container">
       <div class="footer-inner">
-        <span>© 2025 Sai Surya Sarath Ajjarapu — Hyderabad, Telangana</span>
+        <span>© 2026 Sai Surya Sarath Ajjarapu — Hyderabad, Telangana</span>
         <div class="footer-links">
           <span style="cursor:pointer" onclick="switchPage('p2')">Page 2 →</span>
           <a href="https://github.com/SaISuryaSarath" target="_blank">GitHub</a>
@@ -988,9 +1021,9 @@ footer a:hover{color:#fff;}
             <span class="ptag ptag-gold">CNN</span>
           </div>
           <h3 class="proj-title">CNN Based Leaf Disease Identification</h3>
-          <p class="proj-desc">Designed and trained a CNN model using 5,000+ plant leaf images across 8 disease categories. Achieved 92% classification accuracy through feature extraction with convolution and pooling layers. Applied image preprocessing techniques and hyperparameter tuning for 89% validation accuracy.</p>
+          <p class="proj-desc">Designed and trained a CNN model using 5,000+ plant leaf images across 8 disease categories. Applied image preprocessing, feature extraction, and model evaluation techniques, achieving 89% validation accuracy through model tuning and optimization.</p>
           <div class="proj-metrics">
-            <div><div class="pm-val">92%</div><div class="pm-label">Test Accuracy</div></div>
+            <div><div class="pm-val">89%</div><div class="pm-label">Validation Accuracy</div></div>
             <div><div class="pm-val">5K+</div><div class="pm-label">Leaf Images</div></div>
             <div><div class="pm-val">8</div><div class="pm-label">Disease Classes</div></div>
           </div>
@@ -1023,7 +1056,6 @@ footer a:hover{color:#fff;}
             <div class="tl-period">2023 – 2026</div>
             <div class="tl-degree">Bachelor of Technology (B.Tech) — Computer Science Engineering (Data Science)</div>
             <div class="tl-school">CMR Technical Campus, Hyderabad</div>
-            <span class="tl-grade">CGPA: 7.28 / 10</span>
           </div>
         </div>
 
@@ -1033,18 +1065,10 @@ footer a:hover{color:#fff;}
             <div class="tl-period">2020 – 2023</div>
             <div class="tl-degree">Diploma — Computer Engineering</div>
             <div class="tl-school">Sri Indu Institute of Engineering and Technology</div>
-            <span class="tl-grade">CGPA: 5.73 / 10</span>
           </div>
         </div>
 
-        <div class="tl-item reveal d2">
-          <div class="tl-dot"></div>
-          <div class="tl-card">
-            <div class="tl-period">2020</div>
-            <div class="tl-degree">CBSE 10th Standard</div>
-            <div class="tl-school">Narayan E Techno School</div>
-            <span class="tl-grade">Percentage: 49%</span>
-          </div>
+
         </div>
 
       </div>
@@ -1056,12 +1080,12 @@ footer a:hover{color:#fff;}
     <div class="container">
       <div class="section-eyebrow">Achievements &amp; Activities</div>
       <h2 class="section-heading">Beyond the Classroom</h2>
-      <p class="section-sub">Leadership, certifications, languages, and hobbies</p>
+      <p class="section-sub">Leadership, languages, and personal interests</p>
       <div class="ach-grid">
         <div class="ach-card reveal"><div class="ach-icon">🌟</div><div class="ach-title">Chief Advisor — Luminos Club</div><div class="ach-desc">Led strategic direction and mentorship, driving campus initiatives and community engagement.</div></div>
         <div class="ach-card reveal d1"><div class="ach-icon">🎖</div><div class="ach-title">General Secretary — SAC</div><div class="ach-desc">Coordinated student events and represented student interests at the institutional level.</div></div>
-        <div class="ach-card reveal d2"><div class="ach-icon">🤖</div><div class="ach-title">Generative AI Certified</div><div class="ach-desc">Certified in Generative AI — demonstrating expertise in large language models and AI tools.</div></div>
-        <div class="ach-card reveal"><div class="ach-icon">🐍</div><div class="ach-title">Python &amp; DSA Certified</div><div class="ach-desc">Certifications in Python programming and Data Structures &amp; Algorithms.</div></div>
+        <div class="ach-card reveal d2"><div class="ach-icon">🎓</div><div class="ach-title">Industrial Training</div><div class="ach-desc">Completed industrial training and strengthened practical understanding of technical workflows.</div></div>
+        <div class="ach-card reveal"><div class="ach-icon">🧩</div><div class="ach-title">Project-Based Learning</div><div class="ach-desc">Applied Python, machine learning, data preprocessing, and model evaluation in academic projects.</div></div>
         <div class="ach-card reveal d1"><div class="ach-icon">🌍</div><div class="ach-title">Multilingual</div><div class="ach-desc">Fluent in English, Telugu, Hindi &amp; Kannada — effective across diverse teams.</div></div>
         <div class="ach-card reveal d2"><div class="ach-icon">🏏</div><div class="ach-title">Cricket &amp; Music</div><div class="ach-desc">Passionate about cricket and music — fostering teamwork, discipline, and creativity.</div></div>
       </div>
@@ -1076,7 +1100,7 @@ footer a:hover{color:#fff;}
       <div class="rule-accent"></div>
       <div class="contact-layout">
         <div class="reveal-left">
-          <p class="contact-intro-text">I am actively looking for opportunities in Data Engineering, Data Analysis, and Machine Learning. Whether you have a role, a project, or just want to connect — I would love to hear from you.</p>
+          <p class="contact-intro-text">I am interested in opportunities across Data Analysis, Data Science, Machine Learning, and Software Development. Whether you have a role, a project, or simply want to connect, I would love to hear from you.</p>
           <p class="contact-intro-text">Based in Hyderabad, open to on-site and remote opportunities across India.</p>
           <a href="mailto:saisuryasarath2@gmail.com" class="contact-email">saisuryasarath2@gmail.com</a>
         </div>
@@ -1121,7 +1145,7 @@ footer a:hover{color:#fff;}
   <footer>
     <div class="container">
       <div class="footer-inner">
-        <span>© 2025 Sai Surya Sarath Ajjarapu — Page 2 of 2</span>
+        <span>© 2026 Sai Surya Sarath Ajjarapu — Page 2 of 2</span>
         <div class="footer-links">
           <span style="cursor:pointer" onclick="switchPage('p1')">← Page 1</span>
           <a href="https://github.com/SaISuryaSarath" target="_blank">GitHub</a>
@@ -1204,6 +1228,19 @@ function initBars(){
   },{threshold:0.3});
   document.querySelectorAll('.bar-fill').forEach(f=>{
     if(!f.style.width||f.style.width==='0%'){obs.observe(f);}
+  });
+}
+
+/* ── SUBTLE CARD TILT (desktop only) ── */
+if (window.matchMedia('(hover:hover) and (pointer:fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.proj-card,.hero-card').forEach(card => {
+    card.addEventListener('pointermove', event => {
+      const r = card.getBoundingClientRect();
+      const x = (event.clientX - r.left) / r.width - .5;
+      const y = (event.clientY - r.top) / r.height - .5;
+      card.style.transform = `perspective(900px) rotateX(${(-y * 2.2).toFixed(2)}deg) rotateY(${(x * 2.8).toFixed(2)}deg) translateY(-4px)`;
+    });
+    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
   });
 }
 
