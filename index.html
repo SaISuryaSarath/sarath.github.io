@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d16" id="themeColorMeta">
+  <meta name="description" content="Interactive portfolio app of Sai Surya Sarath Ajjarapu — B.Tech Data Science graduate skilled in Python, SQL, Machine Learning, CNNs, and Data Analytics.">
+  <meta property="og:title" content="Sai Surya Sarath Ajjarapu — Portfolio">
+  <meta property="og:description" content="Explore skills, projects, education, and direct contact details in a smooth app-style portfolio.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <title>Sai Surya Sarath — Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23090d16'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%232dd4bf' stroke-width='2.5' stroke-opacity='0.75'/%3E%3Ctext x='32' y='41' font-family='system-ui,sans-serif' font-size='26' font-weight='700' text-anchor='middle' fill='%232dd4bf'%3ESS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (() => {
+      try {
+        const stored = localStorage.getItem('sarath-app-theme');
+        const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+        const theme = stored === 'light' || stored === 'dark' ? stored : (prefersLight ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+        const meta = document.getElementById('themeColorMeta');
+        if (meta) meta.content = theme === 'light' ? '#f4f7fb' : '#090d16';
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ base_path | default('') }}/static/css/style.css">
+</head>
+<body data-base-path="{{ base_path | default('') }}">
+  <a class="skip-link" href="#viewStage">Skip to content</a>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-a"></div>
+    <div class="ambient-orb orb-b"></div>
+    <div class="ambient-grid"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Desktop Sidebar Navigation -->
+    <aside class="sidebar" aria-label="Portfolio navigation">
+      <a class="brand" href="{{ base_path | default('') }}/" data-route="/overview">
+        <span class="brand-mark" aria-hidden="true">{{ portfolio.profile.initials }}</span>
+        <span class="brand-text">
+          <span class="brand-name">{{ portfolio.profile.shortName }}</span>
+          <span class="brand-sub">Data Science · {{ portfolio.profile.gradYear }}</span>
+        </span>
+      </a>
+
+      <div class="nav-group-label">Workspace</div>
+      <nav class="side-nav" id="sideNav" aria-label="Primary sections">
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+        <a class="nav-item" href="{{ base_path | default('') }}/" data-route="/overview" data-key="1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/></svg>
+          <span class="nav-label">Overview</span>
+          <kbd class="nav-kbd">1</kbd>
+        </a>
+        <a class="nav-item" href="{{ base_path | default('') }}/about" data-route="/about" data-key="2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+          <span class="nav-label">About</span>
+          <kbd class="nav-kbd">2</kbd>
+        </a>
+        <a class="nav-item" href="{{ base_path | default('') }}/skills" data-route="/skills" data-key="3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
+          <span class="nav-label">Skills</span>
+          <kbd class="nav-kbd">3</kbd>
+        </a>
+        <a class="nav-item" href="{{ base_path | default('') }}/projects" data-route="/projects" data-key="4">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+          <span class="nav-label">Projects</span>
+          <kbd class="nav-kbd">4</kbd>
+        </a>
+        <a class="nav-item" href="{{ base_path | default('') }}/education" data-route="/education" data-key="5">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg>
+          <span class="nav-label">Education</span>
+          <kbd class="nav-kbd">5</kbd>
+        </a>
+        <a class="nav-item" href="{{ base_path | default('') }}/contact" data-route="/contact" data-key="6">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+          <span class="nav-label">Contact</span>
+          <kbd class="nav-kbd">6</kbd>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>{{ portfolio.profile.status }}</span>
+        </div>
+        <div class="social-row">
+          <a class="social-btn" href="{{ portfolio.profile.links.github }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+          </a>
+          <a class="social-btn" href="{{ portfolio.profile.links.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 8.5a1.56 1.56 0 1 1 0-3.12 1.56 1.56 0 0 1 0 3.12ZM5.6 19h2.68V10.1H5.6V19Zm4.42-8.9V19h2.67v-4.63c0-1.22.23-2.4 1.74-2.4 1.49 0 1.51 1.4 1.51 2.48V19h2.67v-5.05c0-2.48-.53-4.38-3.42-4.38-1.39 0-2.32.76-2.7 1.48h-.04v-1.25H10.02Z"/></svg>
+          </a>
+          <a class="social-btn" href="mailto:{{ portfolio.profile.email }}" aria-label="Send email" title="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Stage -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <a class="mobile-brand" href="{{ base_path | default('') }}/" data-route="/overview" aria-label="{{ portfolio.profile.shortName }}">
+            <span class="brand-mark brand-mark-sm">{{ portfolio.profile.initials }}</span>
+          </a>
+          <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+        </div>
+        <div class="topbar-right">
+          <button class="cmd-trigger" id="cmdTrigger" type="button" aria-label="Quick search and jump">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span class="cmd-label">Quick jump…</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch color theme" title="Switch theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-17.07 7.07 1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="view-stage" id="viewStage" tabindex="-1" aria-live="polite">
+        <noscript>
+          <div class="card" style="padding:2rem;">
+            <h1>{{ portfolio.profile.fullName }}</h1>
+            <p>{{ portfolio.profile.summary }}</p>
+            <p>Email: <a href="mailto:{{ portfolio.profile.email }}">{{ portfolio.profile.email }}</a></p>
+            <p>Phone: <a href="tel:{{ portfolio.profile.phoneHref }}">{{ portfolio.profile.phone }}</a></p>
+          </div>
+        </noscript>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Dock -->
+  <nav class="mobile-dock" id="mobileDock" aria-label="Mobile navigation">
+    <a class="dock-item" href="{{ base_path | default('') }}/" data-route="/overview">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/></svg>
+      <span>Home</span>
+    </a>
+    <a class="dock-item" href="{{ base_path | default('') }}/about" data-route="/about">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+      <span>About</span>
+    </a>
+    <a class="dock-item" href="{{ base_path | default('') }}/skills" data-route="/skills">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
+      <span>Skills</span>
+    </a>
+    <a class="dock-item" href="{{ base_path | default('') }}/projects" data-route="/projects">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+      <span>Projects</span>
+    </a>
+    <a class="dock-item" href="{{ base_path | default('') }}/education" data-route="/education">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg>
+      <span>Edu</span>
+    </a>
+    <a class="dock-item" href="{{ base_path | default('') }}/contact" data-route="/contact">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+      <span>Contact</span>
+    </a>
+  </nav>
+
+  <!-- Quick Jump Command Palette -->
+  <div class="cmd-backdrop" id="cmdBackdrop" hidden>
+    <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick navigation">
+      <div class="cmd-input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="cmdInput" type="text" placeholder="Jump to a section, skill, project, or contact detail…" autocomplete="off" spellcheck="false">
+        <button class="cmd-esc" id="cmdClose" type="button" aria-label="Close">Esc</button>
+      </div>
+      <div class="cmd-results" id="cmdResults" role="listbox"></div>
+      <div class="cmd-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+        <span><kbd>Enter</kbd> open</span>
+        <span><kbd>Esc</kbd> close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script id="portfolio-data" type="application/json">{{ portfolio | tojson }}</script>
+  <script src="{{ base_path | default('') }}/static/js/app.js" defer></script>
+</body>
+</html>
